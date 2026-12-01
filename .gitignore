@@ -1,0 +1,29 @@
+# Archivos temporales de Microsoft Office / LibreOffice
+~$*.docx
+~$*.xlsx
+~$*.pptx
+.~lock.*
+
+# Secretos, claves privadas y certificados
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*.env
+*password*
+*secret*
+*credenciales*
+
+# Imágenes de disco pesadas y volcados de máquinas virtuales
+*.iso
+*.qcow2
+*.vmdk
+*.raw
+*.vma
+*.zst
+
+# Archivos de sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
