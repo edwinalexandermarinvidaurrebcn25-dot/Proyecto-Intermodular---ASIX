@@ -24,3 +24,5 @@
 | **Acceso HTTPS a FW01** | Administración directa desde VLAN 10 | Desbloqueo temporal (`pfctl -d`) y regla explícita `TCP 443` para `10.9.10.11` | OPNsense bloquea por defecto el tráfico entrante en interfaces `OPTx`; se aplicó mínimo privilegio. |
 | **Versión Ubuntu en SRV01** | Ubuntu Server 24.04 LTS | Ubuntu Server 26.04.1 LTS | Uso de la última LTS disponible y activación explícita de `ssh.service` frente a *socket activation*. |
 | **Orden de despliegue** | Despliegue simultáneo de todas las VMs | Despliegue escalonado (`FW01` → `DC01` → `SRV01` → `DC02`) | Priorización del aislamiento de red (`vmbr1`) y redundancia de identidad antes de desplegar servicios secundarios. |
+| **Promoción y réplica de DC02** | Segundo controlador sin configurar | Incorporado a `cibernova.local` y replicando via RPC desde `DC01` | Garantiza redundancia activa de Active Directory y DNS en la VLAN 10. |
+| **Despliegue de FS01 (VM 104)** | Servidor de ficheros pendiente | VM 104 creada (60 GiB, VLAN 10) con driver `vioscsi` cargado e instalación en curso | Se priorizó la estructura base del servidor de archivos antes de configurar permisos SMB/NTFS. |
