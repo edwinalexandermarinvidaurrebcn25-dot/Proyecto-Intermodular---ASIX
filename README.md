@@ -6,6 +6,16 @@
 - **Dominio Active Directory:** `cibernova.local`
 - **Fase actual:** Fase 1 — Infraestructura y virtualización (Capítulos 1–47 documentados)
 
+## Índice de Documentación Técnica
+
+1. [Análisis de Requisitos y Restricciones](docs/01-analisis-requisitos.md)
+2. [Planificación Inicial y Control de Desfases](docs/02-planificacion-desfases.md)
+3. [Arquitectura de Red y Direccionamiento](docs/03-arquitectura-red.md)
+4. [Despliegue del Hipervisor y Cortafuegos (FW01)](docs/04-despliegue-proxmox-fw.md)
+5. [Servicios de Identidad (AD/DNS) y Servidores Desplegados](docs/05-identidad-servidores.md)
+6. [Análisis de Puntos Únicos de Fallo (SPOF) y Backups](docs/06-redundancia-backups.md)
+7. [Anexo: Previsión de Recursos para Servicios de IA (Fase 2)](docs/07-anexo-prevision-ia.md)
+
 ## Inventario de Máquinas Virtuales (Estado Verificado)
 
 | VM ID | Nombre | Sistema Operativo | vCPU / RAM / Disco | Red / VLAN | IP Asignada | Estado Verificado |
