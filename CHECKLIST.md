@@ -15,11 +15,12 @@
 - [x] Directiva de grupo `G9 - Bloqueo de pantalla` creada y vinculada a `OU=Usuarios`.
 - [x] Segundo controlador `DC02` (`10.9.10.12/24`) promovido y replicando vía RPC desde `DC01`.
 - [x] Servidor Linux `SRV01` (`10.9.10.21/24`) desplegado con `ssh.service` activo.
+- [x] Servidor de ficheros `FS01` (`10.9.10.31/24`) instalado con Windows Server 2025 e incorporado al dominio `cibernova.local`.
 
 ## Bloque C: Acciones Pendientes de Cierre
-- [ ] **FS01 (VM 104):** Finalizar instalación de Windows Server 2025, instalar *VirtIO Guest Tools*, asignar IP estática (`10.9.10.31/24`), unir a `cibernova.local` y configurar recursos compartidos SMB/NTFS por departamento.
-- [ ] **SRV01 (VM 102):** Verificar persistencia definitiva de DNS (`10.9.10.11`) en Netplan tras reinicio y desplegar servicios Web/SFTP/BBDD.
+- [ ] **FS01 (VM 104):** Instalar rol **File Server**, crear estructura de carpetas departamentales y asignar permisos NTFS/SMB a los grupos `GG_*`.
+- [ ] **SRV01 (VM 102):** Verificar persistencia definitiva de DNS (`10.9.10.11`) en Netplan tras reinicio y desplegar servicios Web, SFTP y Base de Datos.
 - [ ] **DC01 / DC02:** Ejecutar `dcdiag` completo, `repadmin /replsummary` y prueba controlada de caída de un controlador.
-- [ ] **FW01 (VM 100):** Completar direccionamiento y reglas de filtrado para VLAN 20, 30 y 40.
+- [ ] **FW01 (VM 100):** Completar direccionamiento, ámbitos DHCP y reglas de filtrado para VLAN 20, 30 y 40.
 - [ ] **Cliente Windows:** Unir puesto cliente al dominio y validar inicio de sesión, GPO de bloqueo (10 min) y acceso a carpetas compartidas.
 - [ ] **Backups:** Configurar copias de seguridad externas (`vzdump` / Proxmox Backup Server) y ejecutar prueba de restauración.
