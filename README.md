@@ -12,7 +12,7 @@
 ## Estructura del Repositorio
 
 - **`docs/`**: Memoria técnica modular en Markdown ([01](docs/01-analisis-requisitos.md) – [08](docs/08-manual-operacion-runbook.md)) y diagrama de arquitectura Mermaid.
-- **`scripts/`**: Automatización en PowerShell (`ad-import-users.ps1`, `ad-create-gpo-lockscreen.ps1`) y Bash (`srv01-network-dns.sh`).
+- **`scripts/`**: Automatización en PowerShell (`ad-import-users.ps1`, `ad-create-gpo-lockscreen.ps1`) y Bash (`srv01-network-dns.sh`, `srv01-deploy-services.sh`).
 - **`CHECKLIST.md`**: Lista de control de hitos completados y tareas pendientes de cierre.
 - **`CHANGELOG.md`**: Registro cronológico de versiones y cambios de infraestructura.
 - **`Releases` (`v1.0.0-fase1`)**: Memorias técnicas completas exportadas en PDF con todas las evidencias gráficas.
