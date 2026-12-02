@@ -1,10 +1,6 @@
 # Proyecto Intermodular ASIX — CiberNova Solutions (Grupo 9)
 
-![Proxmox VE](https://shields.io)
-![Firewall](https://shields.io)
-![Active Directory](https://shields.io)
-![Linux](https://shields.io)
-![Release](https://shields.io)
+> **Estado del Proyecto:** 🟢 Proxmox VE 9.2.2 (`asix`) · 🛡️ OPNsense (`pf` activo) · 🏢 AD DS `cibernova.local` (Réplica `DC01`/`DC02`) · 🐧 Ubuntu 26.04.1 (`SRV01`) · 📦 Release `v1.0.0-fase1`
 
 - **Integrantes:** Edwin Alexander | Gaya Tazairt
 - **Nodo físico asignado:** Servidor 9 (`asix` — `192.168.202.9/22`)
