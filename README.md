@@ -25,6 +25,6 @@
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **100** | `FW01` | OPNsense (FreeBSD) | 2 vCPU / 4 GiB / 32 GiB | WAN (`vmbr0`) / OPT1 (`vmbr1`, VLAN 10) | WAN: `192.168.202.79/22`<br>OPT1: `10.9.10.1/24` | Operativo (`pf` activo, HTTPS DC01 y salida WAN) |
 | **101** | `DC01` | Windows Server 2025 | 4 vCPU / 8 GiB / 80 GiB | `vmbr1` (VLAN 10) | `10.9.10.11/24` | Operativo (AD DS `cibernova.local`, DNS, 89 usuarios, 10 grupos, GPO) |
-| **102** | `SRV01` | Ubuntu Server 26.04.1 LTS | 2 vCPU / 4 GiB / 40 GiB | `vmbr1` (VLAN 10) | `10.9.10.21/24` | Operativo (SSH:22 activo, DNS `cibernova.local` en sesión) |
+| **102** | `SRV01` | Ubuntu Server 26.04.1 LTS | 2 vCPU / 4 GiB / 40 GiB | `vmbr1` (VLAN 10) | `10.9.10.21/24` | Operativo (SSH, DNS Netplan, Apache2, SFTP Chroot y MariaDB) |
 | **103** | `DC02` | Windows Server 2025 | 4 vCPU / 8 GiB / 80 GiB | `vmbr1` (VLAN 10) | `10.9.10.12/24` | Operativo (DC adicional, DNS, réplica RPC desde `DC01` verificada) |
 | **104** | `FS01` | Windows Server 2025 | 2 vCPU / 4 GiB / 60 GiB | `vmbr1` (VLAN 10) | `10.9.10.31/24` | Instalado y unido a `cibernova.local` (pendiente rol File Server y SMB) |
