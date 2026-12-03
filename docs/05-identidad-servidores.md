@@ -14,14 +14,15 @@
 - **Promoción y réplica:** Incorporado a `cibernova.local` y promovido como controlador de dominio adicional con DNS y Catálogo Global.
 - **Verificación:** `Get-ADDomainController -Filter *` lista ambos controladores (`.11` y `.12`) y `repadmin /showrepl` confirma replicación entrante exitosa vía RPC desde `DC01` para las particiones de dominio, `Configuration`, `Schema` y `DomainDnsZones`.
 
-## 3. Servidor Linux — SRV01 (`10.9.10.21/24`)
-- **Despliegue y red:** VM 102 (Ubuntu Server 26.04.1 LTS, 2 vCPU, 4 GiB RAM, 40 GiB disco `VirtIO SCSI`). Resolución DNS persistente configurada mediante **Netplan** y `systemd-resolved` apuntando a `10.9.10.11` y `10.9.10.12` (`~cibernova.local`), verificando tanto resolución interna (`dc01.cibernova.local`) como salida externa (`1.1.1.1`).
-- **Acceso remoto (`SSH`):** `ssh.service` habilitado (`active (running)` en puerto TCP 22).
-- **Servidor Web (`Apache2`):** Apache `2.4.66` instalado y activo (`HTTP/1.1 200 OK`), sirviendo la intranet corporativa de verificación en `http://10.9.10.21`.
-- **Transferencia segura (`SFTP`):** Subsistema `internal-sftp` configurado bajo aislamiento *Chroot* (`/srv/sftp/sftp_cibernova/archivos`) para el grupo `sftpusers` y usuario sin shell `/usr/sbin/nologin` (`sftp_cibernova`).
-- **Base de datos (`MariaDB`):** `mariadb-server` `11.8.6` activo en `127.0.0.1:3306` con base de datos corporativa `cibernova_db` (`utf8mb4`) creada.
+## 3. Servidor Linux de Servicios — SRV01 (`10.9.10.21/24`)
+- **Despliegue y red:** VM 102 (Ubuntu Server 26.04.1 LTS, 2 vCPU, 4 GiB RAM, 40 GiB disco `VirtIO SCSI`, `vmbr1` VLAN 10). IP estática `10.9.10.21/24` y DNS persistente vía Netplan apuntando a `10.9.10.11` y `10.9.10.12` (`cibernova.local`). Registro DNS interno `web.cibernova.local` activo.
+- **Servicios desplegados y verificados:**
+  - **Apache2 (`2.4.66`) + PHP (`8.5`):** Portal intranet corporativo (`index.html`), integración PHP–MariaDB mediante PDO (`bdd.php`) y cifrado **HTTPS (TCP 443)** mediante certificado TLS autofirmado (`/etc/ssl/certs/cibernova.crt`).
+  - **SFTP restringido (`Chroot`):** Aislamiento *ChrootDirectory* en `/srv/sftp/cibernova` con carpeta de transferencia `/upload` y transferencia verificada al 100 % desde `DC01`.
+  - **MariaDB (`11.8.6`):** Motor relacional activo en `127.0.0.1:3306` con bases de datos `cibernova_db` y `cibernova` (`utf8mb4`).
 
 ## 4. Servidor de Ficheros — FS01 (`10.9.10.31/24`)
 - **Despliegue y dominio:** VM 104 (Windows Server 2025, 2 vCPU, 4 GiB RAM, 60 GiB disco `VirtIO SCSI`, `vmbr1` VLAN 10). Controladores `VirtIO` instalados (`ifIndex 6`, 10 Gbps), IP fija `10.9.10.31/24` y canal seguro de dominio reparado (`Test-ComputerSecureChannel -Repair` → `True`).
-- **Recursos SMB y permisos NTFS:** Rol `FS-FileServer` activo con 10 carpetas departamentales bajo `C:\CiberNova\Departamentos\` publicadas como recursos SMB (`\\FS01\<Departamento>`) con enumeración basada en acceso (`AccessBased`), permisos `Change` (SMB) y `Modify` sin herencia (NTFS) asignados a cada grupo global `GG_*`.
-- **Respaldo:** Característica `Windows-Server-Backup` instalada (pendiente configurar destino externo y prueba de restauración).
+- **Recursos SMB, permisos NTFS y cuotas FSRM:** Rol `FS-FileServer` activo con 10 carpetas departamentales bajo `C:\CiberNova\Departamentos\` publicadas como recursos SMB (`\\FS01\<Departamento>`, `AccessBased`), permisos `Change` (SMB) y `Modify` sin herencia (NTFS) asignados a cada grupo `GG_*`, y **10 cuotas duras (*Hard Limit*) de 2 GiB** configuradas mediante **FSRM**.
+- **Respaldo y recuperación:** **Shadow Copies (VSS)** activadas (5 GB) con tarea programada diaria a las 18:00 (`G9 - Shadow Copy FS01`), rol `Windows-Server-Backup` instalado y tarea diaria de respaldo en Proxmox (`G9 - Backup FS01`, 16:00, ZSTD, `Keep last: 2`).
+
