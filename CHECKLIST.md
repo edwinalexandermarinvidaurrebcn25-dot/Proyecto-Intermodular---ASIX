@@ -14,12 +14,11 @@
 - [x] Importación automatizada de **89 usuarios** y **10 grupos globales** (`GG_*`).
 - [x] Directiva de grupo `G9 - Bloqueo de pantalla` creada y vinculada a `OU=Usuarios`.
 - [x] Segundo controlador `DC02` (`10.9.10.12/24`) promovido y replicando vía RPC desde `DC01`.
-- [x] Servidor Linux `SRV01` (`10.9.10.21/24`) desplegado con `ssh.service` activo.
-- [x] Servidor de ficheros `FS01` (`10.9.10.31/24`) instalado con Windows Server 2025 e incorporado al dominio `cibernova.local`.
-- [x] **SRV01 (`10.9.10.21/24`):** DNS persistente en Netplan (`cibernova.local`), Apache2 (`HTTP 200 OK`), SFTP enjaulado (`sftp_cibernova`) y MariaDB (`cibernova_db`) operativos.
+- [x] Servidor Linux `SRV01` (`10.9.10.21/24`) operativo con SSH, DNS persistente en Netplan (`cibernova.local`), Apache2 (`HTTP 200 OK`), SFTP enjaulado (`sftp_cibernova`) y MariaDB (`cibernova_db`).
+- [x] Servidor de ficheros `FS01` (`10.9.10.31/24`) operativo con rol File Server, 10 carpetas departamentales compartidas por SMB (`AccessBased`) con permisos NTFS/SMB vinculados a `GG_*` y rol Windows Server Backup instalado.
 
 ## Bloque C: Acciones Pendientes de Cierre
-- [ ] **FS01 (VM 104):** Instalar rol **File Server**, crear estructura de carpetas departamentales y asignar permisos NTFS/SMB a los grupos `GG_*`.
+- [ ] **FS01 (VM 104):** Validar acceso de lectura/escritura con usuario ordinario (`begona.munoz` en `GG_RRHH`) y configurar destino externo y programación de Windows Server Backup.
 - [ ] **DC01 / DC02:** Ejecutar `dcdiag` completo, `repadmin /replsummary` y prueba controlada de caída de un controlador.
 - [ ] **FW01 (VM 100):** Completar direccionamiento, ámbitos DHCP y reglas de filtrado para VLAN 20, 30 y 40.
 - [ ] **Cliente Windows:** Unir puesto cliente al dominio y validar inicio de sesión, GPO de bloqueo (10 min) y acceso a carpetas compartidas.
