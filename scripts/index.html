@@ -1,0 +1,134 @@
+sudo tee /var/www/html/index.html > /dev/null << 'EOF'
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CiberNova Solutions · Portal Intranet</title>
+  <style>
+    :root {
+      --primary: #1F4E79;
+      --secondary: #2B6CB0;
+      --bg: #F4F7FA;
+      --card: #FFFFFF;
+      --text: #1A202C;
+      --muted: #4A5568;
+      --border: #E2E8F0;
+      --ok-bg: #DEF7EC;
+      --ok-text: #03543F;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; padding: 2rem 5%; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+    header h1 { font-size: 1.8rem; margin-bottom: 0.3rem; }
+    header p { opacity: 0.9; font-size: 0.95rem; }
+    .container { max-width: 1100px; margin: 2rem auto; padding: 0 1.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; margin-bottom: 2rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.4rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .card h3 { color: var(--primary); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.5rem; }
+    .card .val { font-size: 1.35rem; font-weight: 700; }
+    .card small { color: var(--muted); display: block; margin-top: 0.3rem; }
+    .section { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .section h2 { color: var(--primary); font-size: 1.2rem; margin-bottom: 1rem; border-bottom: 2px solid var(--bg); padding-bottom: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 0.75rem; border-bottom: 1px solid var(--border); }
+    th { background: var(--bg); color: var(--primary); font-weight: 600; }
+    .badge { display: inline-block; padding: 0.2rem 0.65rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; background: var(--ok-bg); color: var(--ok-text); }
+    code { background: #EDF2F7; padding: 0.15rem 0.4rem; border-radius: 4px; font-size: 0.88rem; }
+    footer { text-align: center; padding: 1.5rem; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🛡️ CiberNova Solutions — Intranet Corporativa</h1>
+    <p>Consultoría Tecnológica y Ciberseguridad · Barcelona | Dominio: <strong>cibernova.local</strong></p>
+  </header>
+
+  <div class="container">
+    <div class="grid">
+      <div class="card">
+        <h3>Servidor Web</h3>
+        <div class="val">SRV01 · 10.9.10.21</div>
+        <small>Ubuntu Server 26.04.1 LTS · Apache 2.4</small>
+      </div>
+      <div class="card">
+        <h3>Directorio Activo</h3>
+        <div class="val">cibernova.local</div>
+        <small>Réplica activa DC01 (.11) ↔ DC02 (.12)</small>
+      </div>
+      <div class="card">
+        <h3>Almacenamiento SMB</h3>
+        <div class="val">FS01 · 10.9.10.31</div>
+        <small>10 Recursos Departamentales (GG_*)</small>
+      </div>
+      <div class="card">
+        <h3>Perímetro y Red</h3>
+        <div class="val">FW01 · VLAN 10</div>
+        <small>OPNsense · Filtrado pf Activo</small>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Estado de Servicios Core de Infraestructura</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Servicio</th>
+            <th>Host / IP</th>
+            <th>Protocolo / Puerto</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Identidad y Resolución DNS</td>
+            <td><code>DC01 (10.9.10.11)</code> / <code>DC02 (10.9.10.12)</code></td>
+            <td>LDAP / Kerberos / DNS (53)</td>
+            <td><span class="badge">● Operativo (Replicando)</span></td>
+          </tr>
+          <tr>
+            <td>Portal Web Corporativo</td>
+            <td><code>SRV01 (10.9.10.21)</code></td>
+            <td>HTTP (TCP 80)</td>
+            <td><span class="badge">● Operativo</span></td>
+          </tr>
+          <tr>
+            <td>Transferencia Segura de Archivos</td>
+            <td><code>SRV01 (10.9.10.21)</code></td>
+            <td>SFTP Chroot (TCP 22)</td>
+            <td><span class="badge">● Operativo</span></td>
+          </tr>
+          <tr>
+            <td>Motor de Base de Datos</td>
+            <td><code>SRV01 (127.0.0.1)</code></td>
+            <td>MariaDB (TCP 3306)</td>
+            <td><span class="badge">● Operativo (cibernova_db)</span></td>
+          </tr>
+          <tr>
+            <td>Servidor de Ficheros Departamental</td>
+            <td><code>FS01 (10.9.10.31)</code></td>
+            <td>SMB / NTFS (TCP 445)</td>
+            <td><span class="badge">● Operativo (10 Shares)</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>Acceso Rápido a Recursos Departamentales (<code>\\FS01\</code>)</h2>
+      <p style="margin-bottom: 0.8rem; color: var(--muted); font-size: 0.92rem;">
+        Accesibles desde equipos unidos a <code>cibernova.local</code> según pertenencia a grupos globales de seguridad (<code>GG_*</code>):
+      </p>
+      <p>
+        <code>\\FS01\Direccion</code> · <code>\\FS01\Administracion</code> · <code>\\FS01\RRHH</code> · <code>\\FS01\Comercial</code> · <code>\\FS01\Marketing</code> ·
+        <code>\\FS01\Consultoria</code> · <code>\\FS01\Desarrollo</code> · <code>\\FS01\Sistemas</code> · <code>\\FS01\Soporte</code> · <code>\\FS01\Legal</code>
+      </p>
+    </div>
+  </div>
+
+  <footer>
+    Proyecto Intermodular ASIX · Grupo 9 (Edwin Alexander &amp; Gaya Tazairt) · Nodo Proxmox <code>asix</code>
+  </footer>
+</body>
+</html>
+EOF
