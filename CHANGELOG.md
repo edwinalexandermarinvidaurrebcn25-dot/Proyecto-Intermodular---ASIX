@@ -2,6 +2,24 @@
 
 Todos los cambios relevantes en la infraestructura virtualizada, servicios core y documentación técnica se registran en este archivo.
 
+## [1.1.0-fase1] - 2026-12-03
+
+### Añadido (Added)
+- **Servicios de Aplicación Linux (`SRV01` - VM 102):**
+  - Instalación y puesta en marcha de **Apache HTTP Server `2.4.66`** sirviendo la intranet corporativa (`HTTP/1.1 200 OK` en `http://10.9.10.21`).
+  - Configuración del servicio seguro **SFTP enjaulado (`ChrootDirectory`)** para el grupo `sftpusers` y usuario dedicado `sftp_cibernova` (`/usr/sbin/nologin`) en `/srv/sftp/sftp_cibernova/archivos`.
+  - Instalación de **MariaDB Server `11.8.6`** activo en `127.0.0.1:3306` y creación de la base de datos `cibernova_db` (`utf8mb4`).
+- **Servidor de Ficheros (`FS01` - VM 104):**
+  - Instalación de controladores `VirtIO` (`ifIndex 6`, 10 Gbps), asignación de IP estática `10.9.10.31/24` e incorporación al dominio `cibernova.local`.
+  - Habilitación del rol **`FS-FileServer`** y creación automatizada de **10 carpetas departamentales** (`C:\CiberNova\Departamentos\<Departamento>`) publicadas como recursos SMB con enumeración basada en acceso (`AccessBasedEnumeration`).
+  - Asignación de permisos complementarios **NTFS (`Modify` sin herencia)** y **SMB (`Change`)** vinculados a los 10 grupos globales `GG_*` de Active Directory.
+  - Instalación de la característica **Windows Server Backup** (`Windows-Server-Backup`).
+- **Automatización (`scripts/`):** Incorporación de `srv01-deploy-services.sh` y `fs01-create-shares.ps1`.
+
+### Corregido (Fixed)
+- **Persistencia DNS en `SRV01`:** Configuración permanente mediante `netplan set` y `netplan apply` apuntando a `10.9.10.11` y `10.9.10.12` (`cibernova.local`).
+- **Canal seguro en `FS01`:** Reparación de la relación de confianza con Active Directory mediante `Test-ComputerSecureChannel -Repair` (`True`) tras reinicio de controladores de dominio.
+
 ## [1.0.0-fase1] - 2026-12-01
 
 ### Añadido (Added)
