@@ -233,3 +233,7 @@ $u = $_SESSION['user'] ?? null;
         <thead><tr><th>Servicio</th><th>Nodo</th><th>Puerto</th><th>Estado</th></tr></thead>
         <tbody>
           <tr><td>Autenticación LDAP / DNS</td><td>DC01 / DC02</td><td>TCP/UDP 53, 389</td><td><span class="badge">● Operativo</span></td></tr>
+<?php endif; ?>
+  <footer>Proyecto Intermodular ASIX · Grupo 9 (Edwin Alexander &amp; Gaya Tazairt) · Barcelona</footer>
+</body>
+</html>
