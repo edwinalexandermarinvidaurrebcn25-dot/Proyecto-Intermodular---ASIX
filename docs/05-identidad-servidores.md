@@ -21,5 +21,7 @@
 - **Transferencia segura (`SFTP`):** Subsistema `internal-sftp` configurado bajo aislamiento *Chroot* (`/srv/sftp/sftp_cibernova/archivos`) para el grupo `sftpusers` y usuario sin shell `/usr/sbin/nologin` (`sftp_cibernova`).
 - **Base de datos (`MariaDB`):** `mariadb-server` `11.8.6` activo en `127.0.0.1:3306` con base de datos corporativa `cibernova_db` (`utf8mb4`) creada.
 
-## 4. Servidor de Ficheros — FS01 (`VM 104`)
-- **Estado:** VM 104 creada (2 vCPU, 4 GiB RAM, 60 GiB disco `VirtIO SCSI`, `vmbr1` VLAN 10) con carga de controlador `vioscsi/2k25/amd64` completada e instalación de Windows Server 2025 en curso (pendiente asignación de IP, unión a dominio y configuración de recursos compartidos SMB/NTFS).
+## 4. Servidor de Ficheros — FS01 (`10.9.10.31/24`)
+- **Despliegue y dominio:** VM 104 (Windows Server 2025, 2 vCPU, 4 GiB RAM, 60 GiB disco `VirtIO SCSI`, `vmbr1` VLAN 10). Controladores `VirtIO` instalados (`ifIndex 6`, 10 Gbps), IP fija `10.9.10.31/24` y canal seguro de dominio reparado (`Test-ComputerSecureChannel -Repair` → `True`).
+- **Recursos SMB y permisos NTFS:** Rol `FS-FileServer` activo con 10 carpetas departamentales bajo `C:\CiberNova\Departamentos\` publicadas como recursos SMB (`\\FS01\<Departamento>`) con enumeración basada en acceso (`AccessBased`), permisos `Change` (SMB) y `Modify` sin herencia (NTFS) asignados a cada grupo global `GG_*`.
+- **Respaldo:** Característica `Windows-Server-Backup` instalada (pendiente configurar destino externo y prueba de restauración).
