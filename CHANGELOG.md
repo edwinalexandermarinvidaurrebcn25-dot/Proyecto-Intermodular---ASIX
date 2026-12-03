@@ -1,3 +1,22 @@
+## [1.2.0-fase1] - 2026-12-03
+
+### Añadido (Added)
+- **Alta Disponibilidad DHCP (`DC01` + `DC02`):**
+  - Instalación y autorización del rol DHCP en ambos controladores (`10.9.10.11` y `10.9.10.12`) verificando ausencia de DHCP duplicado en `FW01`.
+  - Creación del ámbito corporativo `10.9.10.0/24` (rango `10.9.10.100–200`, router `.1`, DNS `.11/.12`) y relación **DHCP Failover 50/50** (`G9-DHCP-HA`).
+- **Automatización de Unidades de Red (`GPO`):**
+  - Creación y vinculación a `OU=Usuarios` de la directiva **`G9 - Mapeo departamentos FS01`**, ejecutando `\\cibernova.local\NETLOGON\G9_Map_Dpt.ps1` para asignar automáticamente la unidad **`R:`** según pertenencia a grupos `GG_*`.
+- **Protección de Datos y Cuotas en `FS01` (VM 104):**
+  - Configuración mediante **FSRM** de **10 cuotas duras (*Hard Limit*) de 2 GiB** sobre las carpetas departamentales en `C:\CiberNova\Departamentos\`.
+  - Habilitación de **Shadow Copies (VSS)** con almacenamiento de 5 GB, instantánea inicial verificada y tarea programada diaria a las 18:00 (`G9 - Shadow Copy FS01`).
+  - Creación en Proxmox VE (`asix`) de tarea diaria de respaldo (`G9 - Backup FS01`, 16:00, modo `Snapshot`, compresión `ZSTD`, retención `Keep last: 2`).
+- **Stack Web, PHP, MariaDB, HTTPS y Portal Corporativo en `SRV01` (VM 102):**
+  - Alta del registro DNS **`web.cibernova.local`** (`10.9.10.21`) en Active Directory.
+  - Despliegue de **PHP 8.5 + PDO MariaDB** (`cibernova`, `bdd.php`), portal intranet corporativo en HTML5/CSS3 (`scripts/index.html`) y **HTTPS (TCP 443)** con certificado TLS autofirmado validado desde `DC01`.
+  - Validación de transferencia de archivos SFTP con usuario restringido `sftpuser` en `/srv/sftp/cibernova/upload` (`put prueba_sftp.txt` al 100 %).
+- **Seguridad Perimetral (`FW01`):**
+  - Regla *Destination NAT* (`2222 -> 10.9.10.21:22`) restringida por IP de origen (`192.168.200.8/32`) para administración remota segura por SSH.
+
 # Changelog — CiberNova Solutions (Grupo 9)
 
 Todos los cambios relevantes en la infraestructura virtualizada, servicios core y documentación técnica se registran en este archivo.
